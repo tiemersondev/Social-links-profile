@@ -1,0 +1,171 @@
+/* ============================================================
+   SOCIAL LINKS PROFILE — styles.css
+   Design: Frontend Mentor Challenge
+   ============================================================ */
+
+/* ---------- CUSTOM PROPERTIES ---------- */
+:root {
+    --clr-bg:            #141414;
+    --clr-card:          #1F1F1F;
+    --clr-button:        #333333;
+    --clr-accent:        #C4F82A;
+    --clr-text:          #FFFFFF;
+
+    --font-family:       'Inter', sans-serif;
+
+    --radius-card:       1.2rem;
+    --radius-button:     0.8rem;
+    --radius-avatar:     50%;
+
+    --transition-speed:  0.2s;
+}
+
+/* ---------- RESET ---------- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;           /* 1rem = 10px */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--clr-bg);
+    color: var(--clr-text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    line-height: 1.5;
+}
+
+/* ---------- PROFILE CARD ---------- */
+.profile-card {
+    background-color: var(--clr-card);
+    border-radius: var(--radius-card);
+    padding: 4rem;
+    max-width: 38.4rem;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.4rem;
+}
+
+/* ---------- AVATAR ---------- */
+.profile-card__avatar {
+    width: 8.8rem;
+    height: 8.8rem;
+    border-radius: var(--radius-avatar);
+    object-fit: cover;
+    display: block;
+}
+
+/* ---------- NAME & LOCATION ---------- */
+.profile-card__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.profile-card__name {
+    font-size: 2.4rem;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.profile-card__location {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--clr-accent);
+}
+
+/* ---------- TAGLINE ---------- */
+.profile-card__tagline {
+    font-size: 1.4rem;
+    font-weight: 400;
+    opacity: 0.85;
+}
+
+/* ---------- SOCIAL LINKS LIST ---------- */
+.profile-card__links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    width: 100%;
+    list-style: none;
+}
+
+/* ---------- LINK BUTTONS ---------- */
+.profile-card__link {
+    display: block;
+    width: 100%;
+    padding: 1.4rem;
+    background-color: var(--clr-button);
+    color: var(--clr-text);
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 700;
+    border-radius: var(--radius-button);
+    border: none;
+    cursor: pointer;
+    transition:
+        background-color var(--transition-speed) ease,
+        color            var(--transition-speed) ease,
+        transform        0.15s ease;
+    text-align: center;
+}
+
+/* ---------- HOVER STATE ---------- */
+.profile-card__link:hover {
+    background-color: var(--clr-accent);
+    color: var(--clr-bg);
+}
+
+/* ---------- FOCUS STATE (accessibility) ---------- */
+.profile-card__link:focus-visible {
+    outline: 2px solid var(--clr-accent);
+    outline-offset: 2px;
+    background-color: var(--clr-accent);
+    color: var(--clr-bg);
+}
+
+/* ---------- ACTIVE STATE ---------- */
+.profile-card__link:active {
+    transform: scale(0.98);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 480px) {
+    .profile-card {
+        padding: 2.4rem;
+        gap: 2rem;
+    }
+
+    .profile-card__avatar {
+        width: 7.2rem;
+        height: 7.2rem;
+    }
+
+    .profile-card__name {
+        font-size: 2rem;
+    }
+
+    .profile-card__links {
+        gap: 1.2rem;
+    }
+
+    .profile-card__link {
+        padding: 1.2rem;
+        font-size: 1.3rem;
+    }
+}
